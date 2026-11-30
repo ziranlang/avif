@@ -97,6 +97,78 @@ function(_ziran_avif_dav1d source)
   if(CMAKE_STRIP)
     string(APPEND machine "strip = '${CMAKE_STRIP}'\n")
   endif()
+  # NASM stores its input path argument as the object's FILE symbol, and Meson
+  # passes that path relative to the build root, so the nesting depth of the
+  # build tree leaked into Android x86 libraries. This launcher gives every
+  # dav1d assembly input one stable build-root-relative name through a symlink.
+  string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" nasm_processor)
+  set(nasm_stable "")
+  if(ANDROID AND nasm_processor MATCHES "^(x86_64|amd64|i.86|x86)$")
+    find_program(ZIRAN_AVIF_NASM nasm)
+    set(nasm_stable "${ZIRAN_AVIF_NASM}")
+  endif()
+  if(nasm_stable)
+    set(nasm_launcher "${CMAKE_CURRENT_BINARY_DIR}/dav1d-nasm-stable")
+    set(nasm_launcher_text [=[#!/usr/bin/env python3
+import os
+import sys
+
+REAL_NASM = "@ZIRAN_AVIF_NASM@"
+SOURCE_ROOT = "@ZIRAN_AVIF_DAV1D_ROOT@"
+LINK = "dav1d-asm-src"
+
+
+def under(path, roots):
+    for root in roots:
+        if path == root or path.startswith(root + "/"):
+            return root
+    return None
+
+
+def anchor(target):
+    link = os.path.join(os.getcwd(), LINK)
+    if os.path.islink(link) and os.readlink(link) == target:
+        return
+    temporary = "%s.%d" % (link, os.getpid())
+    os.symlink(target, temporary)
+    os.replace(temporary, link)
+
+
+def main():
+    args = sys.argv[1:]
+    real_root = os.path.realpath(SOURCE_ROOT)
+    roots = [SOURCE_ROOT, real_root]
+    inputs = [i for i, arg in enumerate(args)
+              if arg.endswith(".asm") and os.path.realpath(arg).startswith(real_root + "/")]
+    if inputs:
+        anchor(real_root)
+        pending = False
+        for i, arg in enumerate(args):
+            if i in inputs:
+                args[i] = LINK + os.path.realpath(arg)[len(real_root):]
+            elif pending:
+                pending = False
+                root = under(arg, roots)
+                if root is not None:
+                    args[i] = LINK + arg[len(root):]
+            elif arg == "-I":
+                pending = True
+            elif arg.startswith("-I"):
+                root = under(arg[2:], roots)
+                if root is not None:
+                    args[i] = "-I" + LINK + arg[2 + len(root):]
+    os.execv(REAL_NASM, [REAL_NASM] + args)
+
+
+main()
+]=])
+    string(REPLACE "@ZIRAN_AVIF_NASM@" "${ZIRAN_AVIF_NASM}" nasm_launcher_text "${nasm_launcher_text}")
+    string(REPLACE "@ZIRAN_AVIF_DAV1D_ROOT@" "${source}" nasm_launcher_text "${nasm_launcher_text}")
+    file(WRITE "${nasm_launcher}" "${nasm_launcher_text}")
+    file(CHMOD "${nasm_launcher}" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+      GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+    string(APPEND machine "nasm = '${nasm_launcher}'\n")
+  endif()
   string(APPEND machine "\n[built-in options]\nc_args = ${c_args}\n")
   if(CMAKE_CROSSCOMPILING)
     string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" processor)

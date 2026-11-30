@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- dav1d's NASM objects no longer record the build tree's nesting depth: a generated launcher gives every assembly input one stable name, so the same sources build to the same library from any directory.
 - Lock the public ZX provider to the canonical Ziran and Image Codec revisions.
 - The native bridge converts 8-bit 4:2:0 and 4:2:2 pictures (BT.601, BT.709, BT.2020, FCC and SMPTE 240; full or limited range) to RGBA itself, split across the cores. It repeats libavif's float arithmetic for centred bilinear chroma in the same order, so every byte matches libavif and the reference decoder's digests. Built without libyuv, libavif's generic loop was most of a phone's decode. 4:4:4 keeps libavif's own fast path.
 - Add bounded still-image AVIF encoding with quality 35 by default, lossless alpha, metadata and orientation preservation, and explicit Lanczos RGBA previews.
