@@ -101,20 +101,27 @@ function(_ziran_avif_dav1d source)
   # passes that path relative to the build root, so the nesting depth of the
   # build tree leaked into Android x86 libraries. This launcher gives every
   # dav1d assembly input one stable build-root-relative name through a symlink.
+  # It runs through Meson's argv array (no executable bit needed) and gets the
+  # real nasm and source root as arguments instead of baked-in constants.
   string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" nasm_processor)
-  set(nasm_stable "")
   if(ANDROID AND nasm_processor MATCHES "^(x86_64|amd64|i.86|x86)$")
-    find_program(ZIRAN_AVIF_NASM nasm)
-    set(nasm_stable "${ZIRAN_AVIF_NASM}")
-  endif()
-  if(nasm_stable)
+    set(nasm_tools "${ZIRAN_AVIF_TOOLS}")
+    if(nasm_tools STREQUAL "")
+      set(nasm_tools "$ENV{ZIRAN_AVIF_TOOLS}")
+    endif()
+    if(nasm_tools STREQUAL "" AND EXISTS "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../build/native-tools/mesonbuild")
+      set(nasm_tools "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../build/native-tools")
+    endif()
+    find_program(ZIRAN_AVIF_NASM nasm HINTS "${nasm_tools}/bin"
+      "${ANDROID_TOOLCHAIN_ROOT}/bin")
+    if(NOT ZIRAN_AVIF_NASM)
+      message(FATAL_ERROR "dav1d: Android x86 assembly needs nasm on PATH, in the Meson tools bin, or in the NDK toolchain bin")
+    endif()
+    find_package(Python3 COMPONENTS Interpreter REQUIRED)
     set(nasm_launcher "${CMAKE_CURRENT_BINARY_DIR}/dav1d-nasm-stable")
-    set(nasm_launcher_text [=[#!/usr/bin/env python3
-import os
+    file(WRITE "${nasm_launcher}" [=[import os
 import sys
 
-REAL_NASM = "@ZIRAN_AVIF_NASM@"
-SOURCE_ROOT = "@ZIRAN_AVIF_DAV1D_ROOT@"
 LINK = "dav1d-asm-src"
 
 
@@ -136,8 +143,19 @@ def anchor(target):
 
 def main():
     args = sys.argv[1:]
-    real_root = os.path.realpath(SOURCE_ROOT)
-    roots = [SOURCE_ROOT, real_root]
+    lead = {}
+    while args and args[0] in ("--nasm", "--source-root"):
+        if len(args) < 2:
+            break
+        option = args.pop(0)
+        lead[option] = args.pop(0)
+    real_nasm = lead.get("--nasm")
+    source_root = lead.get("--source-root")
+    if not real_nasm or not source_root:
+        sys.stderr.write("dav1d-nasm-stable: --nasm and --source-root are required\n")
+        raise SystemExit(2)
+    real_root = os.path.realpath(source_root)
+    roots = [source_root, real_root]
     inputs = [i for i, arg in enumerate(args)
               if arg.endswith(".asm") and os.path.realpath(arg).startswith(real_root + "/")]
     if inputs:
@@ -157,17 +175,14 @@ def main():
                 root = under(arg[2:], roots)
                 if root is not None:
                     args[i] = "-I" + LINK + arg[2 + len(root):]
-    os.execv(REAL_NASM, [REAL_NASM] + args)
+    os.execv(real_nasm, [real_nasm] + args)
 
 
 main()
 ]=])
-    string(REPLACE "@ZIRAN_AVIF_NASM@" "${ZIRAN_AVIF_NASM}" nasm_launcher_text "${nasm_launcher_text}")
-    string(REPLACE "@ZIRAN_AVIF_DAV1D_ROOT@" "${source}" nasm_launcher_text "${nasm_launcher_text}")
-    file(WRITE "${nasm_launcher}" "${nasm_launcher_text}")
-    file(CHMOD "${nasm_launcher}" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
-      GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
-    string(APPEND machine "nasm = '${nasm_launcher}'\n")
+    _ziran_avif_meson_list(nasm_entry
+      "${Python3_EXECUTABLE}" "${nasm_launcher}" "--nasm" "${ZIRAN_AVIF_NASM}" "--source-root" "${source}")
+    string(APPEND machine "nasm = ${nasm_entry}\n")
   endif()
   string(APPEND machine "\n[built-in options]\nc_args = ${c_args}\n")
   if(CMAKE_CROSSCOMPILING)
