@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Export `avif/bridge/static` for consumers that link the native AVIF decoder.
 - Android x86 builds take NASM from PATH when no tools directory is set, instead of searching `/bin` first, so a pinned assembler on PATH is the one dav1d uses.
 - dav1d's NASM objects no longer record the build tree's nesting depth: a generated launcher gives every assembly input one stable name, so the same sources build to the same library from any directory.
 - Lock the public ZX provider to the canonical Ziran and Image Codec revisions.

@@ -12,6 +12,7 @@ api = "src/api.zi"
 engine = "src/engine.zi"
 bmff = "src/bmff.zi"
 bridge = "src/bridge.zi"
+"bridge/static" = "src/bridge/static.zi"
 encode = "src/encode.zi"
 preview = "src/preview.zi"
 
