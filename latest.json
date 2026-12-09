@@ -1,25 +1,54 @@
 {
   "bundle": {
     "file": "bundle.tar",
-    "sha256": "7f3383764b299e9ca9f492d33e9240d3e44724ace7b5088ef002ba5e8d40deda"
+    "sha256": "df0b612254ff620d98e72fc714d3bfddc2345e235e541877db6b994068d30b3f"
   },
-  "commit": "d4a6a14571342a29fbd9ce5c20b1f04bfef1492e",
+  "commit": "5cda634cd14df94b4d6f733d43c43172088e4ffb",
   "dependencies": {},
   "dirty": false,
-  "entries": {},
+  "entries": {
+    "avif": {
+      "api": {
+        "entry": -1,
+        "functions": 1,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "decode",
+                "type": "(arg0: { \"mime\": string; \"__ziranResource\": number; }) => { \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"height\": number; \"width\": number; } | void"
+              }
+            ],
+            "id": "avif.ts"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "avif.zx",
+      "interface": "avif.zx.d.ts",
+      "interface_sha256": "e3aeaa171ca149fc84016535379cc3af449e55040dd207e88bc3606a88549df5",
+      "kind": "library",
+      "sha256": "440b08d51581622ed705fc8b9ca84339fb1cc36ce1fd267ec42b3ef8b94dbfa1",
+      "source": "avif.ts"
+    }
+  },
   "format": 1,
   "hosts": {
     "files": {
       "decode.c": "165735130e4ecbe8b4d707d094cf60f1d7b552af63b7f062ba7612d3977a91c7",
       "decode.h": "365466c868bd0232d2f03866e3d9822dd52ff61567b5331a5f5710f436cb7fbb",
+      "native.c": "2e25fcabef2ef5160a916f82f553e7ccd2f4c66b772d2145265ed883da985919",
+      "native.json": "10bc2880342ee85640503646b8a51034eb57bbb1586caba83497864cc017eb18",
       "x11.c": "6ca8ea13643764eff6253b3392ac14eb82b21ca665beca01ef65721d1d9aeb2c"
     },
+    "native": "native.json",
     "service": null
   },
   "name": "ziran/avif",
   "toolchain": {
-    "commit": "aef9041f9353835634a36c42168190ecd056345e",
-    "compiler_sha256": "cd222ddd855a3896efdc15aa8d1d76907661c46e3d86afd320bd7aacc804ba44",
+    "commit": "39b6b8b54309910287eb9a9ae21ae36cfbe7ecb0",
+    "compiler_sha256": "8807df313b44eb0c10745836a459ab4c3150498c7eb6cc76f0befff30ca21866",
     "repository": "ziran/tao",
     "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
   }
