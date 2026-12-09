@@ -3,7 +3,7 @@
     "file": "bundle.tar",
     "sha256": "df0b612254ff620d98e72fc714d3bfddc2345e235e541877db6b994068d30b3f"
   },
-  "commit": "5cda634cd14df94b4d6f733d43c43172088e4ffb",
+  "commit": "d0b0d91e556910f09136eb60661034b8b63e1e05",
   "dependencies": {},
   "dirty": false,
   "entries": {
@@ -16,7 +16,7 @@
             "exports": [
               {
                 "name": "decode",
-                "type": "(arg0: { \"mime\": string; \"__ziranResource\": number; }) => { \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"height\": number; \"width\": number; } | void"
+                "type": "(arg0: { \"mime\": string; \"__ziranResource\": number; }) => { \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"height\": number; \"width\": number; } | undefined"
               }
             ],
             "id": "avif.ts"
@@ -27,9 +27,9 @@
       },
       "file": "avif.zx",
       "interface": "avif.zx.d.ts",
-      "interface_sha256": "e3aeaa171ca149fc84016535379cc3af449e55040dd207e88bc3606a88549df5",
+      "interface_sha256": "060c3b12c96ae786209211193a05155e78d24e081b92b18c0841c8575df78105",
       "kind": "library",
-      "sha256": "440b08d51581622ed705fc8b9ca84339fb1cc36ce1fd267ec42b3ef8b94dbfa1",
+      "sha256": "319ba161b21ee073e711d32f0bc5e942bc0d4cd305cabe3b0d8672f36d978c16",
       "source": "avif.ts"
     }
   },
@@ -47,8 +47,8 @@
   },
   "name": "ziran/avif",
   "toolchain": {
-    "commit": "39b6b8b54309910287eb9a9ae21ae36cfbe7ecb0",
-    "compiler_sha256": "8807df313b44eb0c10745836a459ab4c3150498c7eb6cc76f0befff30ca21866",
+    "commit": "62c1729ab6dea8c62a016c5e832598587e6605b0",
+    "compiler_sha256": "c76d86d2ce6106757d34e4fcce530e9e6c609cd65d0e76f847e9b61453833516",
     "repository": "ziran/tao",
     "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
   }
