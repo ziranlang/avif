@@ -1,0 +1,14 @@
+{
+  "register": "zx_avif_register",
+  "sources": [
+    "native.c"
+  ],
+  "native": {
+    "sources": [
+      "decode.c"
+    ],
+    "packages": [
+      "libavif"
+    ]
+  }
+}

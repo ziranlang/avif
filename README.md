@@ -25,3 +25,9 @@ Debian).
 The previous Ziran package that lived in this repository (a `.zi` decoder API
 and CLI over a pinned libavif bridge) remains in the history before the Tao
 module.
+
+The `avif` ZX entry also exports `decode(resource)` through `avif.decode`.
+On Linux it uses the same C decoder and returns `{ width, height, image }`,
+where `image` is an `image/x-ziran-rgba` resource. Invalid AVIF input returns
+`undefined`. This explicit decoder currently has a Linux native provider;
+Android and web image views continue to use their platform AVIF decoders.

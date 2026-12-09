@@ -2,9 +2,20 @@
   "format": 1,
   "name": "ziran/avif",
   "description": "AVIF image decoding for Tao image hosts.",
-  "entries": {},
+  "entries": {
+    "avif": {
+      "source": "avif.ts",
+      "kind": "library"
+    }
+  },
   "dependencies": {},
   "hosts": {
-    "include": ["decode.c", "decode.h", "x11.c"]
+    "include": [
+      "decode.c",
+      "decode.h",
+      "x11.c",
+      "native.c"
+    ],
+    "native": "native.json"
   }
 }
