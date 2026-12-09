@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "ziran/avif",
+  "description": "AVIF image decoding for Tao image hosts.",
+  "entries": {},
+  "dependencies": {},
+  "hosts": {
+    "include": ["decode.c", "decode.h", "x11.c"]
+  }
+}
