@@ -1,0 +1,26 @@
+{
+  "bundle": {
+    "file": "bundle.tar",
+    "sha256": "7f3383764b299e9ca9f492d33e9240d3e44724ace7b5088ef002ba5e8d40deda"
+  },
+  "commit": "d4a6a14571342a29fbd9ce5c20b1f04bfef1492e",
+  "dependencies": {},
+  "dirty": false,
+  "entries": {},
+  "format": 1,
+  "hosts": {
+    "files": {
+      "decode.c": "165735130e4ecbe8b4d707d094cf60f1d7b552af63b7f062ba7612d3977a91c7",
+      "decode.h": "365466c868bd0232d2f03866e3d9822dd52ff61567b5331a5f5710f436cb7fbb",
+      "x11.c": "6ca8ea13643764eff6253b3392ac14eb82b21ca665beca01ef65721d1d9aeb2c"
+    },
+    "service": null
+  },
+  "name": "ziran/avif",
+  "toolchain": {
+    "commit": "aef9041f9353835634a36c42168190ecd056345e",
+    "compiler_sha256": "cd222ddd855a3896efdc15aa8d1d76907661c46e3d86afd320bd7aacc804ba44",
+    "repository": "ziran/tao",
+    "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
+  }
+}
