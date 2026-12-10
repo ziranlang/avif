@@ -1,6 +1,6 @@
 # AVIF
 
-AVIF image decoding for Tao applications. Import an `.avif` file like a PNG or
+AVIF image decoding for Ziran applications. Import an `.avif` file like a PNG or
 WebP image and use it in `<img>` or as a 3D texture:
 
 ```tsx
