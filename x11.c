@@ -1,4 +1,4 @@
-/* Registers the AVIF decoder with the optional Linux image host. */
+/* Registers the AVIF decoder with the Linux image host. */
 #include "decode.h"
 #include "../../src/platform/x11/images.h"
 

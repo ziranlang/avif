@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Became the Tao AVIF module: libavif decoding for Tao image hosts, linked only
+- Became the Ziran AVIF module: libavif decoding for Ziran image hosts, linked only
   into programs with AVIF resources. The Ziran `.zi` package below is retired.
 - Export `avif/bridge/static` for consumers that link the native AVIF decoder.
 - Android x86 builds take NASM from PATH when no tools directory is set, instead of searching `/bin` first, so a pinned assembler on PATH is the one dav1d uses.

@@ -6,7 +6,7 @@ export interface DecodedImage {
   image: Resource;
 }
 
-/** Decode the first AVIF frame into a portable RGBA resource. */
+/** Decode the first AVIF frame into an RGBA resource. */
 export const decode = native("avif.decode") as (
   image: Resource
 ) => DecodedImage | undefined;
