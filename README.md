@@ -27,7 +27,8 @@ and CLI over a pinned libavif bridge) remains in the history before the Ziran
 module.
 
 The `avif` entry also exports `decode(resource)` through `avif.decode`.
-On Linux it uses the same C decoder and returns `{ width, height, image }`,
-where `image` is an `image/x-ziran-rgba` resource. Invalid AVIF input returns
-`undefined`. This explicit decoder currently has a Linux native provider;
-Android and web image views continue to use their platform AVIF decoders.
+On Linux and the web it returns `{ width, height, image }` for the first frame.
+The `image` is an `image/x-ziran-rgba` resource usable in views and 3D textures.
+Invalid AVIF input returns `undefined`. Explicit web decoding builds the same
+C implementation with libavif and dav1d for WebAssembly. Ordinary browser
+image views still use the browser decoder. Android supports image views only.

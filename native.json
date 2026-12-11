@@ -10,5 +10,9 @@
     "packages": [
       "libavif"
     ]
+  },
+  "web": {
+    "sources": ["decode.c"],
+    "packages": ["libavif"]
   }
 }

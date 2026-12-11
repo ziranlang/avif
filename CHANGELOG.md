@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Support explicit first-frame decoding in the browser with libavif and dav1d.
+
 - Became the Ziran AVIF module: libavif decoding for Ziran image hosts, linked only
   into programs with AVIF resources. The Ziran `.zi` package below is retired.
 - Export `avif/bridge/static` for consumers that link the native AVIF decoder.
