@@ -1,6 +1,7 @@
 {
   "format": 1,
   "name": "ziran/avif",
+  "license": "BSD-3-Clause",
   "description": "Decode AVIF images for pictures and 3D textures.",
   "entries": {
     "avif": {
@@ -17,5 +18,6 @@
       "native.c"
     ],
     "native": "native.json"
-  }
+  },
+  "assets": ["LICENSE"]
 }

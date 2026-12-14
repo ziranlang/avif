@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Declare BSD-3-Clause in the package manifest and include the license in the package.
+
 - Support explicit first-frame decoding in the browser with libavif and dav1d.
 
 - Became the Ziran AVIF module: libavif decoding for Ziran image hosts, linked only
