@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "imageFormat": "ZX04",
   "name": "ziran/avif",
   "license": "BSD-3-Clause",
   "description": "Decode AVIF images for pictures and 3D textures.",
